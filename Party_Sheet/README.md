@@ -65,16 +65,16 @@ Uploaded sheets are deleted automatically after 7 days, and you can't delete the
 With the [Mod Framework](https://mgqonline.org/mods/mod-framework) or the Mod Config Menu installed, the options are in the mod options, otherwise at the end of the game's Config menu:
 
 - **[Party Sheet] Output**: write the page and the image, only the page, or only the image.
-- **Write Party Sheet**: writes it right away, like the hotkey.
+- **Write Party Sheet**: writes it right away, like the keybind.
 - **[Party Sheet] Upload**: **Off** (default), **Public** or **Link Only**, see [Sharing on mgqonline.org](#sharing-on-mgqonlineorg).
-- **[Party Sheet] Hotkey**: the hotkey that writes the sheet anywhere in the game, **P** by default. With the Mod Framework, it sits among the hotkeys of every mod: confirm it and press the new key; it refuses the game's own keys and keys another mod's hotkey already has, and the key counts for every save. Until you bind a key there, the Hotkey you picked in a save before moves there from the first save you load that has one: its key, or **None**, which turns the hotkey off until you bind a key. In other menus, and while the Mod Framework runs without its DLL, pick among the letters the game leaves free (P, O, I, U, K, L, M, N, J, H, G), Tab, Insert, Home, End, or **None** to write it only with the button. While another mod takes typed text, such as a chat, the hotkey does nothing.
+- **Print**: the keybind that writes the sheet anywhere in the game, **P** by default. With the Mod Framework, it sits among the keybinds of every mod, as *Print* under *Party Sheet* on the Keybinds page (*Options > Keybinds*): confirm it, press the new key and save as you leave the page; it refuses the game's own keys, a key another keybind already has is taken from that keybind once you save, and the key counts for every save. Until you bind a key there, the Keybind you picked in a save before moves there from the first save you load that has one: its key, or **None**, which turns the keybind off until you bind a key. In other menus, and while the Mod Framework runs without its DLL, the option **[Party Sheet] Keybind** picks among the letters the game leaves free (P, O, I, U, K, L, M, N, J, H, G), Tab, Insert, Home, End, or **None** to write it only with the button. While another mod takes typed text, such as a chat, the keybind does nothing.
 - **[Party Sheet] Theme**: the colours of the page and the image.
   - **Dynamic** (default): white and gold if you chose Ilias, dark and purple if you chose Alice. Before you choose, it stays dark.
   - **Static**: always the same colours, the ones picked under **`-> Shown Theme`**: **Alice (Dark)** (default) or **Ilias (Light)**.
 
 ## Requirements
 
-The [Mod Framework](https://mgqonline.org/mods/mod-framework) is optional. Without it, the mod and its hotkey work the same, and the options are in the Mod Config Menu or the game's Config menu, where the hotkey is picked per save. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
+The [Mod Framework](https://mgqonline.org/mods/mod-framework) is optional. Without it, the mod and its keybind work the same, and the options are in the Mod Config Menu or the game's Config menu, where the keybind is picked per save. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
 
 ## Install
 

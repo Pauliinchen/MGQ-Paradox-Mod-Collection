@@ -2,6 +2,8 @@
 #  Party_Sheet.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-15: Named the Mod Framework's hotkey Print, as the Hotkeys page lists it under Party Sheet
+#                            - Called the Hotkey option Keybind, as the Mod Framework's Keybinds page names bindings
 #      Paulinchen  2026-11-11: Kept the own hotkey quiet while the player types into a text field of the Mod Framework
 #                            - Logged every action, and each failure once instead of stopping after 60 lines
 #      Paulinchen  2026-11-07: Dropped the key binding of Mod Config Remake
@@ -306,8 +308,8 @@ module MGQ_PartySheet
     end
   end
 
-  # The hotkey as one of the Mod Framework's hotkeys while its DLL works, with its key row among
-  # every mod's hotkeys in Options > Mods, else Keyboard and the Hotkey option do its work.
+  # The hotkey as one of the Mod Framework's hotkeys while its DLL works, with its key row Print on
+  # the framework's Hotkeys page, else Keyboard and the Hotkey option do its work.
   #
   # Until a key is bound there, the Hotkey of the next save loaded that has one moves over: a key
   # becomes the bound key, None turns the hotkey off until the player binds one.
@@ -322,10 +324,13 @@ module MGQ_PartySheet
     # whose Hotkey is None moved over.
     OFF = "party_sheet_hotkey_off"
 
-    # Its row's name in Options > Mods.
-    NAME = "[Party Sheet] Hotkey"
+    # Its row's name on the Mod Framework's Hotkeys page.
+    NAME = "[Party Sheet] Print"
 
-    # Its row's help in Options > Mods.
+    # The name of the Hotkey option in menus that bind no keys.
+    OPTION_NAME = "[Party Sheet] Keybind"
+
+    # Its row's help.
     HELP = "The key that writes the party sheet anywhere in the game."
 
     # What its row's help adds while the hotkey is off.
@@ -531,7 +536,7 @@ module MGQ_PartySheet
 
       add(OUTPUT, "[Party Sheet] Output", "What the party sheet writes into the Party sheets folder.", OUTPUTS)
       @menu.insert(-2, :key => WRITE, :name => "     -> Write Party Sheet", :sub => false,
-                       :help => "Write the party sheet now. The key picked under Hotkey does the same anywhere in the game.")
+                       :help => "Write the party sheet now. The key picked under Keybind does the same anywhere in the game.")
       add(UPLOAD, "[Party Sheet] Upload",
           "Shares each written sheet on mgqonline.org for 7 days, the whole party as its page. The link is copied and kept next to the sheet.",
           UPLOADS)
@@ -571,9 +576,9 @@ module MGQ_PartySheet
     # get the rows while the Mod Framework runs without its DLL, leave it out.
     def self.add_hotkey
       return if Hotkey.define
-      return add(HOTKEY, Hotkey::NAME, Hotkey::HELP, hotkey_values) unless key_bindings?
+      return add(HOTKEY, Hotkey::OPTION_NAME, Hotkey::HELP, hotkey_values) unless key_bindings?
 
-      @menu.insert(-2, :key => HOTKEY, :name => Hotkey::NAME, :help => Hotkey::HELP, :keybind => true)
+      @menu.insert(-2, :key => HOTKEY, :name => Hotkey::OPTION_NAME, :help => Hotkey::HELP, :keybind => true)
       NWConst::Config::DEFAULT[HOTKEY] = HOTKEYS.keys.first
     end
 
