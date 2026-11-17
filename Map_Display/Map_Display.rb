@@ -2,6 +2,7 @@
 #  Map_Display.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-18: Named the Mod Framework as its requirement in its code
 #      Paulinchen  2026-11-06: Drew the map name through the Mod Framework's UI layer
 #                            - Slid the name in and out
 #      Paulinchen  2026-09-27: Created
@@ -10,6 +11,9 @@
 
 # Shows the name of the map in the top left corner for a few seconds after each map change.
 module Map_Display
+  # The mods it needs, which the Mod Framework reads from this line.
+  MOD_REQUIRES = ["Mod_Framework"]
+
   # Seconds the name stays before it slides out.
   SECONDS = 3
 
