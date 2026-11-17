@@ -2,6 +2,7 @@
 #  Party_Sheet.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-18: Wrote no sheet at the title, where the party of the last game stays in memory, and forgot the save it was in
 #      Paulinchen  2026-11-15: Named the Mod Framework's hotkey Print, as the Hotkeys page lists it under Party Sheet
 #                            - Called the Hotkey option Keybind, as the Mod Framework's Keybinds page names bindings
 #      Paulinchen  2026-11-11: Kept the own hotkey quiet while the player types into a text field of the Mod Framework
@@ -94,7 +95,8 @@ module MGQ_PartySheet
   def self.write
     return unless ENABLED
 
-    if $game_party.nil? || $game_party.all_members.empty?
+    if at_title? || $game_party.nil? || $game_party.all_members.empty?
+      log("wrote no party sheet, as no game is loaded")
       Sound.play_buzzer
       return
     end
@@ -117,6 +119,15 @@ module MGQ_PartySheet
     Sound.play_save
   rescue => e
     log("could not write the party sheet: #{e.class}: #{e.message}")
+  end
+
+  # Tells whether the title or a screen it opened shows, where no game runs though the party of the
+  # last game stays in memory after To Title or a game over.
+  #
+  # @return [Boolean] whether the title or a screen it opened shows
+  def self.at_title?
+    scenes = [SceneManager.scene] + Array(SceneManager.instance_variable_get(:@stack))
+    scenes.any? { |scene| scene.is_a?(Scene_Title) }
   end
 
   # Takes the image of one member, with everything her card holds, uploads a copy with her face
@@ -3136,6 +3147,22 @@ if MGQ_PartySheet::ENABLED && MGQ_PartySheet.hookable?
     end
   rescue => e
     MGQ_PartySheet.failed("save slot hooks", e)
+  end
+
+  # The title comes back in the same game session after To Title, a game over or F12, so the save
+  # of the last game no longer names the sheet.
+  begin
+    class Scene_Title
+      alias mgq_party_sheet_start start
+
+      # Forgets the save of the last game, then starts the title.
+      def start
+        MGQ_PartySheet::Slot.index = nil
+        mgq_party_sheet_start
+      end
+    end
+  rescue => e
+    MGQ_PartySheet.failed("title hook", e)
   end
 
   # The config windows draw every option again after each change, so Shown Theme comes and goes
