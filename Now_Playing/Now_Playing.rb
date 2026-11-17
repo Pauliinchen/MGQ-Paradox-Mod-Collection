@@ -2,6 +2,7 @@
 #  Now_Playing.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-18: Stated its Title tag in its code for the Mod Framework
 #      Paulinchen  2026-11-11: Logged each track shown, and each failure once instead of passing over it
 #      Paulinchen  2026-11-07: Drew the box as a HUD of the Mod Framework when it is installed
 #      Paulinchen  2026-09-27: Held the popup back while the screen is dark.
@@ -12,6 +13,9 @@
 # Shows the name of the background music in the top right corner for a few seconds, each time a
 # new track starts. The names come from the music room of Kagetsumugi's jukebox.
 module Now_Playing
+  # The Mod Framework's tag, which it reads from this line: the mod loads at the title.
+  MOD_TAG = :title
+
   # Frames the popup takes to slide in. The Mod Framework slides its HUD at its own pace.
   SLIDE_FRAMES = 15
 
