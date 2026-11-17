@@ -2,6 +2,7 @@
 #  Battle_Dialogue.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-18: Named the Mod Framework as its requirement in its code
 #      Paulinchen  2026-11-11: Logged each failure once into the Mod Framework's log instead of passing over it
 #      Paulinchen  2026-11-09: Let the strip give up its side room at half the screen as before
 #                            - Took fading lines off at once at the battle's end and gave the strip's text its old width
@@ -24,6 +25,9 @@
 # strip below the skill name at the top. It must never interrupt the game, so every entry point
 # rescues.
 module Battle_Dialogue
+  # The mods it needs, which the Mod Framework reads from this line.
+  MOD_REQUIRES = ["Mod_Framework"]
+
   # Folder next to Game.exe that holds the logs, shared with the user's other mods.
   LOG_DIR = "Logs"
 
