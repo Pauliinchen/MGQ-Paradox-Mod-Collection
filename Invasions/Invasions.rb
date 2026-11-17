@@ -2,6 +2,7 @@
 #  Invasions.rb
 #
 #  Changelog:
+#      Paulinchen  2026-11-18: Took the warning of the last game off the screen when the title comes back, which F12 reaches without the battle's end
 #      Paulinchen  2026-11-11: Logged every action, and each failure once instead of stopping after 40 lines
 #      Paulinchen  2026-10-09: Created
 #
@@ -626,6 +627,14 @@ module MGQ_Invasions
     @seen = nil
   end
 
+  # Takes the warning of the last game off the screen and forgets the enemies watch saw, as the
+  # title starts.
+  def self.title_started
+    log("took the warning of the last game off the screen at the title") if Warning.active?
+    Warning.dispose
+    forget_seen
+  end
+
   # Tells whether invaders stand in the battle, which keeps the party from fleeing.
   #
   # @return [Boolean] Whether any invader is alive and shown.
@@ -1022,8 +1031,22 @@ module MGQ_Invasions
     @installed = true
     install_troop_hooks
     install_battle_hooks
+    install_title_hook
   rescue => e
     failed("install", e)
+  end
+
+  # F12 in a battle goes to the title without the battle's terminate, which would take the warning
+  # off; its sprites would stay on screen into the next game.
+  def self.install_title_hook
+    Scene_Title.class_eval do
+      alias_method :mgq_invasions_start, :start
+      # Takes the warning of the last game off, then starts the title.
+      def start
+        MGQ_Invasions.title_started
+        mgq_invasions_start
+      end
+    end
   end
 
   # A new battle or a retry clears the troop, and with it the invasion picked and the invasions
