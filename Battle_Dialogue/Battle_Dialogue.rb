@@ -3,6 +3,7 @@
 #
 #  Changelog:
 #      Paulinchen  2026-11-18: Named the Mod Framework as its requirement in its code
+#                            - Forgot the lines of the last game when the title comes back, which F12 in a battle reaches without the battle's end
 #      Paulinchen  2026-11-11: Logged each failure once into the Mod Framework's log instead of passing over it
 #      Paulinchen  2026-11-09: Let the strip give up its side room at half the screen as before
 #                            - Took fading lines off at once at the battle's end and gave the strip's text its old width
@@ -380,12 +381,25 @@ if defined?(Mod_Framework::UI.column)
       friend ? :left : :right
     end
 
-    # Takes every box off the screen at once, also one fading out. Called when the battle ends.
+    # Takes every box off the screen at once, also one fading out, and forgets their lines. Called
+    # when the battle ends and when the title starts, which F12 in a battle reaches without the
+    # battle's end.
+    #
+    # @return [Integer] how many boxes it took off
     def self.clear
-      all_boxes.flatten.each { |line| line.handle.hide(at_once: true) }
+      lines = all_boxes.flatten
       @boxes = nil
+      lines.each { |line| line.handle.hide(at_once: true) }
+      lines.size
     rescue => e
       failed("clearing the boxes", e)
+      0
+    end
+
+    # Takes the boxes of the last game off as the title starts.
+    def self.title_started
+      count = clear
+      Mod_Framework.log("Battle Dialogue took #{count} lines of the last game off at the title") if count > 0
     end
 
     # Tells the lines whose boxes show at a place, those fading out too, which still hold their place
@@ -456,6 +470,14 @@ if defined?(Mod_Framework::UI.column)
         define_method(:terminate) do
           Battle_Dialogue.clear
           battle_dialogue_terminate
+        end
+      end
+
+      Scene_Title.class_eval do
+        alias_method :battle_dialogue_start, :start
+        define_method(:start) do
+          Battle_Dialogue.title_started
+          battle_dialogue_start
         end
       end
     rescue => e
