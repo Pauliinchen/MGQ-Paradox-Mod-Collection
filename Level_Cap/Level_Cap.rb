@@ -6,6 +6,7 @@
 #      Paulinchen  2026-12-20: Opened the Level Cap window by the keybind its class declares, which gives way to MGQ Online's bar while the bar
 #                              holds the window's button
 #                            - Opened the Level Cap window at the Mod Framework's default place, and only with a framework that has one
+#      Paulinchen  2026-12-10: Worked out where the story stands only once a value a milestone reads or the game's switches or variables changed, instead of every frame
 #      Paulinchen  2026-11-16: Fitted the Level Cap window into the room the docks leave
 #      Paulinchen  2026-11-15: Dropped the key steps from the Level Cap window to the bar's other windows, as the bar is mouse only
 #                            - Named the keys that turn the Pocket Castle's pages as the layout in use binds them
@@ -199,6 +200,14 @@ module MGQ_LevelCap
     ["Chaos", nil, 339, 5, 5, [[[:s,7039]]]],
   ]
 
+  # The ids of the switches (:s) and variables (:v) the milestones read, each once.
+  STORY_IDS = { :s => [], :v => [] }
+  MILESTONES.each { |milestone| milestone[5].flatten(1).each { |kind, id| STORY_IDS[kind] << id } }
+  STORY_IDS.each_value do |ids|
+    ids.uniq!
+    ids.freeze
+  end
+
   # Writes a line to the log.
   #
   # @param message [String] what happened
@@ -240,27 +249,86 @@ module MGQ_LevelCap
     end
   end
 
-  # Works out where the story stands: the highest cap, points and open tiers among the beaten
-  # bosses. Worked out at most once a frame, whoever wrote the story, and again at once when the
-  # game's switches or variables are replaced, as a loaded save does.
+  # Tells where the story stands: the highest cap, points and open tiers among the beaten bosses.
+  # Worked out again only once the story may have changed, see story_kept?.
   #
-  # Each read of the game's variables walks its shared ranges, and the cap is asked for every
-  # character a screen or another mod looks at, many times a second.
+  # The cap is asked many times a frame, and working the story out reads about a hundred switches
+  # and variables.
   #
   # @return [Array(Integer, Integer, Integer, Integer), nil] the cap (nil once the final battle
-  #   lifted it), the points and the highest open job and race tiers; nil without a running game
+  #   lifted it), the points and the highest open job and race tiers, frozen; nil without a running
+  #   game
   def self.progress
     return nil unless $game_switches && $game_variables
 
-    stamp = [$game_switches, $game_variables, $game_switches.instance_variable_get(:@data),
-             $game_variables.instance_variable_get(:@data)].map { |object| object.object_id } <<
-            Graphics.frame_count
-    unless @progress && @progress[0] == stamp
-      state = work_out_progress
-      log_progress(state) unless @progress && @progress[1] == state
-      @progress = [stamp, state]
+    unless story_kept?
+      state = work_out_progress.freeze
+      keep_story
+      log_progress(state) unless state == @progress
+      @progress = state
     end
-    @progress[1] && @progress[1].dup
+    @progress
+  end
+
+  # Tells whether the story the progress was worked out from still stands: the same switches and
+  # variables, and the same values of the ids the milestones read once the map was asked to
+  # refresh.
+  #
+  # Every write through the game's setters asks the map to refresh, and a write past them must ask
+  # too or the map's events miss it; switches or variables without the game's own data, such as a
+  # stand-in, cannot be compared, so the story is then worked out once a frame.
+  #
+  # @return [Boolean] whether the kept progress still holds
+  def self.story_kept?
+    return false unless @progress && $game_switches.equal?(@kept_switches) && $game_variables.equal?(@kept_variables)
+
+    switches = $game_switches.instance_variable_get(:@data)
+    variables = $game_variables.instance_variable_get(:@data)
+    return false unless switches.equal?(@kept_switch_data) && variables.equal?(@kept_variable_data)
+    return @kept_frame == Graphics.frame_count unless @watching && switches.is_a?(Array) && variables.is_a?(Array)
+    return true unless @story_touched
+
+    @story_touched = false
+    same_values?(switches, STORY_IDS[:s], @kept_switch_values) &&
+      same_values?(variables, STORY_IDS[:v], @kept_variable_values)
+  end
+
+  # Keeps what the progress was worked out from, for story_kept? to compare against.
+  def self.keep_story
+    @story_touched = false
+    @kept_switches = $game_switches
+    @kept_variables = $game_variables
+    @kept_switch_data = $game_switches.instance_variable_get(:@data)
+    @kept_variable_data = $game_variables.instance_variable_get(:@data)
+    @kept_switch_values = values_of(@kept_switch_data, STORY_IDS[:s])
+    @kept_variable_values = values_of(@kept_variable_data, STORY_IDS[:v])
+    @kept_frame = Graphics.frame_count
+  end
+
+  # Reads the values at some ids of the game's switches or variables.
+  #
+  # @param data [Array, nil] the game's data of its switches or variables
+  # @param ids [Array<Integer>] the ids to read
+  # @return [Array, nil] the values at the ids, nil without the game's data
+  def self.values_of(data, ids)
+    data.is_a?(Array) ? ids.map { |id| data[id] } : nil
+  end
+
+  # Compares the values at some ids of the game's switches or variables with the kept ones.
+  #
+  # @param data [Array] the game's data of its switches or variables
+  # @param ids [Array<Integer>] the ids to compare
+  # @param kept [Array] the values kept at the ids, see values_of
+  # @return [Boolean] whether every id still holds its kept value
+  def self.same_values?(data, ids, kept)
+    ids.each_index { |index| return false unless data[ids[index]] == kept[index] }
+    true
+  end
+
+  # Notes that the map was asked to refresh, as it is after every write of a switch or variable, so
+  # the next progress compares the values the milestones read.
+  def self.story_touched
+    @story_touched = true
   end
 
   # Logs where the story now stands, after the progress changed.
@@ -862,12 +930,26 @@ module MGQ_LevelCap
     return if @installed || Game_Actor.method_defined?(:mgq_level_cap_max_level)
 
     @installed = true
+    install_story_hook
     install_level_hooks
     install_job_change_hooks
     install_point_hooks
     install_window_hooks
   rescue => e
     failed("install", e)
+  end
+
+  # Watches the map's refresh request, which the game makes after every write of a switch or
+  # variable, so progress compares the story only after one, see story_kept?.
+  def self.install_story_hook
+    Game_Map.class_eval do
+      alias_method :mgq_level_cap_need_refresh=, :need_refresh=
+      def need_refresh=(value)
+        MGQ_LevelCap.story_touched if value
+        self.mgq_level_cap_need_refresh = value
+      end
+    end
+    @watching = true
   end
 
   # The base level's maximum feeds change_exp, which clamps the EXP to it: EXP past the cap is
