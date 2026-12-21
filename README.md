@@ -17,7 +17,7 @@ To install one, download its `.rb` file and put it into the game's `Patch` folde
 
 ## Requirements
 
-Map Display, Battle Dialogue and Equipment Window require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in the game's options under **Mods**, Party Sheet's hotkey sits among the hotkeys of every mod, Now Playing's box sits below other boxes in the top right corner, and Level Cap adds a **Level Cap** tab to the World overview of [Monster Girl Quest! Online](https://github.com/Pauliinchen/MGQ-Online) 0.7 or later. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
+Map Display, Battle Dialogue and Equipment Window require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in the game's options under **Mods**, Party Sheet's hotkey sits among the hotkeys of every mod, Now Playing's box sits below other boxes in the top right corner, and Level Cap shows the points in a **Level Cap** window that the keybind **C** opens, also an icon on the **Bar** of the Mod Framework's UI Additions while its Bar row is on. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
 
 ## More mods
 

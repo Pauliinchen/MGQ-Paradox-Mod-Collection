@@ -2,6 +2,15 @@
 #  Level_Cap.rb
 #
 #  Changelog:
+#      Paulinchen  2026-12-21: Put the Level Cap window's button on the Bar of the Mod Framework's UI Additions
+#      Paulinchen  2026-12-20: Opened the Level Cap window by the keybind its class declares, which gives way to MGQ Online's bar while the bar
+#                              holds the window's button
+#                            - Opened the Level Cap window at the Mod Framework's default place, and only with a framework that has one
+#      Paulinchen  2026-11-16: Fitted the Level Cap window into the room the docks leave
+#      Paulinchen  2026-11-15: Dropped the key steps from the Level Cap window to the bar's other windows, as the bar is mouse only
+#                            - Named the keys that turn the Pocket Castle's pages as the layout in use binds them
+#                            - Made the World overview's Level Cap tab a window of its own that the keybind C opens, with its button on MGQ Online's bar
+#                            - Handed MGQ Online's bar the button's icon and window by the names the bar takes
 #      Paulinchen  2026-11-11: Worked out the level cap again each frame, so story values another mod writes straight into the game count too
 #                            - Logged each failure once instead of stopping after 40 lines
 #      Paulinchen  2026-11-10: Kept where the story stands until a switch or variable a milestone reads changes, instead of reading it for every level cap asked
@@ -1372,27 +1381,37 @@ module MGQ_LevelCap
   end
 end
 
-# The job and race points as a tab of MGQ Online's World overview, through the Mod Framework's
-# UI.patch; without the framework there is no tab, and without MGQ Online the patch finds nothing.
-if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patch)
+# The job and race points as a window of the Mod Framework, with its button on the Bar of its UI
+# Additions; without the framework, or with one older than its default place (0.2.0), there is no
+# window, and with a framework without the Bar, or the Bar off, the keybind opens the window itself.
+if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:default_place)
   module MGQ_LevelCap
-    # The Level Cap tab: a card per character with their points, and a dialog per character with
-    # a row per tier that Left and Right buy and refund slots with, and Reset.
+    # The Level Cap window: a card per character with their points, and a dialog per character
+    # with a row per tier that Left and Right buy and refund slots with, and Reset.
     module Points
-      # The overview's window, which MGQ Online names.
-      OVERVIEW = "#mgq_online_overview"
+      # The id of the button on the Bar.
+      BUTTON_ID = :level_cap_bar
 
-      # The row of tabs of the overview, which the tab goes to the end of.
-      OVERVIEW_TABS = "#mgq_online_overview_tabs"
+      # The button's icon in the game's IconSet: the yellow up chevron.
+      ICON = 99
 
-      # The overview's key help, which MGQ Online names from the release that tells the tab shown.
-      OVERVIEW_KEYS = "#mgq_online_overview_keys"
+      # The window's name: its title, its stored place's name and its button's name.
+      TITLE = "Level Cap"
 
-      # The tab's title.
-      TAB_TITLE = "Level Cap"
+      # The id of the window.
+      WINDOW_ID = :level_cap_window
 
-      # The tab's id.
-      TAB_ID = :level_cap_job_points
+      # The keybind that opens and closes the window.
+      HOTKEY = :level_cap_window
+
+      # Its row's name on the Keybinds page.
+      HOTKEY_NAME = "[Level Cap] Level Cap"
+
+      # Its row's help.
+      HOTKEY_HELP = "The keybind that opens and closes the Level Cap window. While Job and Race Points is on."
+
+      # Its key in both layouts, which no supported mod uses.
+      HOTKEY_KEY = "C"
 
       # The id of the page of cards.
       PAGE_ID = :level_cap_page
@@ -1412,8 +1431,8 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
       # The id of the pagination of the cards in the Pocket Castle.
       PAGES_ID = :level_cap_pages
 
-      # Where the dialog shows from the overview's cards, for the log.
-      OVERVIEW_PLACE = "the World overview"
+      # Where the dialog shows from the window's cards, for the log.
+      WINDOW_PLACE = "the Level Cap window"
 
       # The cards each page after the formation's shows in the Pocket Castle: two rows of four.
       CARDS_PER_PAGE = 8
@@ -1433,12 +1452,12 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
       # The color of a character's points while their slots cost more than they have.
       OVER_POINTS_COLOR = :orange
 
-      # What the overview's key help names while the cards show, where the arrows move between the
-      # cards instead of turning the overview's pages.
-      CARD_KEYS = [{ :key => "Arrows", :text => "pick" }, { :key => "Tab", :text => "page" }, { :button => :C, :text => "open" }, { :button => :B, :text => "close" }]
+      # What the window's key help names.
+      CARD_KEYS = [{ :key => "Arrows", :text => "pick" }, { :button => :C, :text => "open" }, { :button => :B, :text => "close" }]
 
-      # What the key help names after the arrows while the Pocket Castle has pages of cards to turn.
-      PAGE_KEYS = { :key => "Q or W", :text => "more characters" }
+      # What the key help names after the arrows while the Pocket Castle has pages of cards to turn:
+      # the game's L and R, named by the keys of the layout in use.
+      PAGE_KEYS = { :button => [:L, :R], :text => "more characters" }
 
       # What the dialog's key help names.
       DIALOG_KEYS = [{ :key => "Left or right", :text => "remove or add a slot" }, { :button => :B, :text => "close" }]
@@ -1446,40 +1465,48 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
       # The data of the Reset row of the dialog's list.
       RESET_ROW = :reset
 
-      # Appends the tab to the overview each time the overview renders, and names the cards' keys in
-      # its key help while the tab shows.
-      def self.patch_overview
-        Mod_Framework::UI.patch OVERVIEW do |overview|
-          overview.append OVERVIEW_TABS do
-            tab TAB_TITLE, id: TAB_ID, visible: Points.shown? do
-              component Page
-            end
-          end
-          overview.set OVERVIEW_KEYS, entries: Points.card_keys if Points.tab_shown?(overview)
-        end
+      # Puts the window's button on the Mod Framework's Bar, which opens the window and reads the
+      # keybind while it shows; a framework without the Bar leaves the window to its keybind.
+      def self.add_button
+        return MGQ_LevelCap.log("the Mod Framework has no Bar, so the keybind alone opens the Level Cap window") unless defined?(Mod_Framework::Additions::Bar)
+
+        Mod_Framework::Additions::Bar.button(BUTTON_ID, TITLE, ICON, LevelCapWindow, HOTKEY)
       end
 
-      # @return [Array<Hash>] What the key help names while the cards show; Q and W only while the
-      #   Pocket Castle has more companions than the formation's page.
-      def self.card_keys
-        castle = in_castle?
-        return CARD_KEYS unless castle && pages(characters, castle).size > 1
+      # Defines the keybind that opens the window, which the window's class declares. While the Mod
+      # Framework's Bar holds the window's button, the Bar claims it and reads it itself.
+      #
+      # @return [Boolean] Whether the framework took it.
+      def self.define_hotkey
+        return false unless defined?(Mod_Framework::Hotkeys) && Mod_Framework.available?
 
-        CARD_KEYS[0, 1] + [PAGE_KEYS] + CARD_KEYS[1..-1]
+        defined = Mod_Framework::Hotkeys.define(HOTKEY, :key => HOTKEY_KEY, :name => HOTKEY_NAME, :help => HOTKEY_HELP,
+                                                :scenes => [Scene_Map], :log => MGQ_LevelCap, :buzz => true)
+        MGQ_LevelCap.log("the Mod Framework refused the keybind #{HOTKEY}") unless defined
+        defined ? true : false
+      end
+
+      # Tells why the window may not open now, which its gate answers; the framework buzzes at a
+      # keybind it refuses and logs why in the mod's log.
+      #
+      # @return [String, nil] Why, nil while it may.
+      def self.window_refusal
+        return "Job and Race Points is off" unless shown?
+
+        Mod_Framework::UI::Game.map_free? ? nil : "an event or a message runs"
+      end
+
+      # @param paging [Boolean] Whether L and R turn the Pocket Castle's pages of cards.
+      # @return [Array<Hash>] What the window's key help names: after the arrows the page keys while
+      #   they turn the cards.
+      def self.card_keys(paging)
+        middle = paging ? [PAGE_KEYS] : []
+        CARD_KEYS[0, 1] + middle + CARD_KEYS[1..-1]
       end
 
       # @return [Boolean] Whether the points apply now.
       def self.shown?
         $game_party && MGQ_LevelCap.active? ? true : false
-      end
-
-      # @param overview [Object] The patch's handle of the overview.
-      # @return [Boolean] Whether the overview shows the tab; false for an MGQ Online that does not
-      #   tell the tab shown, whose key help has no id either.
-      def self.tab_shown?(overview)
-        overview.read(:tab) == TAB_ID
-      rescue
-        false
       end
 
       # @return [Boolean] Whether the player stands in the Pocket Castle, by the game's own check.
@@ -1757,8 +1784,8 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
         MGQ_LevelCap.log("#{actor.name} (actor #{actor.id}): dialog #{what} in #{place}")
       end
 
-      # The page of the tab: Granberia heading the prices, in the Pocket Castle a search, a page of
-      # character cards that scrolls in the room left, and the pages at its foot.
+      # The page of the window: Granberia heading the prices, in the Pocket Castle a search, a page
+      # of character cards that scrolls in the room left, the pages and the key help at its foot.
       class Page < Mod_Framework::UI::Component
         # The width of the grid item of Granberia's map sprite in the head, which the sprite scales to.
         SPRITE_WIDTH = 20
@@ -1792,7 +1819,8 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
           shown = castle ? Points.found(Points.characters, search) : Points.characters
           pages = Points.pages(shown, castle)
           actors = pages[[[page_no, 1].max, pages.size].min - 1]
-          stack id: PAGE_ID, height: :fill, spacing: 0.5, on_page: ->(step) { turn(step, pages) } do
+          paging = pages.size > 1
+          stack id: PAGE_ID, height: :fill, spacing: 0.5, on_page: paging ? ->(step) { turn(step, pages) } : nil do
             head
             search_field if castle
             text "No companion matches \"#{search.strip}\".", color: :dim, visible: shown.empty?
@@ -1805,7 +1833,8 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
                 end
               end
             end
-            pagination count: pages.size, bind: :page_no, id: PAGES_ID, visible: pages.size > 1, align_self: :end
+            pagination count: pages.size, bind: :page_no, id: PAGES_ID, visible: paging, align_self: :end
+            key_help entries: Points.card_keys(paging)
           end
         end
 
@@ -1879,7 +1908,7 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
           @logged_search = word
           all = Points.characters
           what = word.empty? ? "emptied" : "\"#{word}\": #{Points.found(all, word).size} of #{all.size} companions match"
-          MGQ_LevelCap.log("search in the Pocket Castle on the World overview's Level Cap tab #{what}")
+          MGQ_LevelCap.log("search in the Pocket Castle in the Level Cap window #{what}")
         end
 
         # Logs the search the player typed last as the page leaves the screen.
@@ -1904,17 +1933,51 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
           part(:"level_cap_card_#{last}").focus if spot > last
         end
 
-        # Opens a character's dialog over the overview.
+        # Opens a character's dialog over the window.
         #
         # @param actor [Game_Actor] The character.
         def open_dialog(actor)
-          Points.log_dialog(actor, "opened", OVERVIEW_PLACE) if Mod_Framework::UI.open(CharacterDialog, :actor => actor, :place => OVERVIEW_PLACE)
+          Points.log_dialog(actor, "opened", WINDOW_PLACE) if Mod_Framework::UI.open(CharacterDialog, :actor => actor, :place => WINDOW_PLACE)
+        end
+      end
+
+      # Tells where the Level Cap window starts: the Mod Framework's default place, the same as
+      # every window of its Bar.
+      #
+      # @return [Hash] The window's :at, :width, :height and :min_size.
+      def self.window_place
+        Mod_Framework::UI.default_place
+      end
+
+      # The Level Cap window: the page of cards, which its keybind and the Mod Framework's Bar open.
+      class LevelCapWindow < Mod_Framework::UI::Component
+        hotkey HOTKEY if MGQ_LevelCap::ENABLED && Points.define_hotkey
+
+        # Where the window starts, read as it opens, see Points.window_place.
+        state(:first_place) { Points.window_place }
+
+        # Tells the Mod Framework's Bar whether the window's button shows on it now.
+        #
+        # @return [Boolean] Whether Job and Race Points is on.
+        def self.on_bar?
+          Points.shown?
+        end
+
+        # Describes the window.
+        def render
+          window nil, first_place.merge(id: WINDOW_ID, place_name: TITLE, close_outside: true, resizable: true,
+                                        if: -> { Points.window_refusal || true },
+                                        on_open: -> { MGQ_LevelCap.log("Level Cap window opened") },
+                                        on_close: ->(why) { MGQ_LevelCap.log("Level Cap window closed (#{why})") }) do
+            text TITLE, color: :title, most_lines: 1
+            component Page
+          end
         end
       end
 
       # A character's dialog: their free points, a row per tier that Left and Right buy and refund
       # slots with, Reset, and the classes of the tier under the cursor or what the last step said.
-      # It opens from the overview's cards and from Allocate on the job change screen.
+      # It opens from the window's cards and from Allocate on the job change screen.
       class CharacterDialog < Mod_Framework::UI::Component
         # The dialog's width.
         WIDTH = 380
@@ -1922,7 +1985,7 @@ if defined?(Mod_Framework::UI::Component) && Mod_Framework::UI.respond_to?(:patc
         # The character.
         param :actor
 
-        # Where it shows, for the log: OVERVIEW_PLACE or MGQ_LevelCap::JOB_CHANGE_PLACE.
+        # Where it shows, for the log: WINDOW_PLACE or MGQ_LevelCap::JOB_CHANGE_PLACE.
         param :place
 
         # The kind and tier under the cursor, nil on Reset.
@@ -2058,7 +2121,7 @@ class Scene_JobChange
     @mgq_level_cap_slots.show.activate
   end
 
-  # Opens the character's dialog of the Mod Framework, the overview's, which returns to the
+  # Opens the character's dialog of the Mod Framework, the Level Cap window's, which returns to the
   # character list as it closes, unless the scene ended.
   #
   # @param actor [Game_Actor] The character.
@@ -2327,9 +2390,9 @@ if MGQ_LevelCap::ENABLED && !SceneManager.respond_to?(:mgq_level_cap_run)
   end
 
   begin
-    MGQ_LevelCap::Points.patch_overview if defined?(MGQ_LevelCap::Points)
+    MGQ_LevelCap::Points.add_button if defined?(MGQ_LevelCap::Points)
   rescue => e
-    MGQ_LevelCap.failed("overview page", e)
+    MGQ_LevelCap.failed("Level Cap window", e)
   end
 
   begin
