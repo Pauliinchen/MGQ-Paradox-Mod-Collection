@@ -2,6 +2,7 @@
 #  Now_Playing.rb
 #
 #  Changelog:
+#      Paulinchen  2026-12-20: Drew the bar of the box in the theme's main color with the Mod Framework
 #      Paulinchen  2026-11-18: Stated its Title tag in its code for the Mod Framework
 #      Paulinchen  2026-11-11: Logged each track shown, and each failure once instead of passing over it
 #      Paulinchen  2026-11-07: Drew the box as a HUD of the Mod Framework when it is installed
@@ -46,7 +47,7 @@ module Now_Playing
   # Color of the popup behind the text. The HUD takes the background of the player's Interface Look.
   BACKGROUND_COLOR = Color.new(0, 0, 0, 170)
 
-  # Color of the bar on the left of the box.
+  # Color of the bar on the left of the popup. The HUD takes the main color of the player's theme.
   ACCENT_COLOR = Color.new(255, 200, 120)
 
   # Put in front of the track name.
@@ -286,9 +287,6 @@ if defined?(Mod_Framework::UI.show)
       # Short name for the framework's UI module.
       UI = Mod_Framework::UI
 
-      # The bar's color as the framework takes it.
-      ACCENT = [ACCENT_COLOR.red.to_i, ACCENT_COLOR.green.to_i, ACCENT_COLOR.blue.to_i]
-
       # The bar and the name, above the game's windows as the popup is.
       class Box < UI::Component
         # Describes the box, which slides in as a track starts and out once it stayed.
@@ -296,7 +294,7 @@ if defined?(Mod_Framework::UI.show)
           hud anchor: :top_right, order: ORDER, id: :now_playing, place_name: "Now playing", layer: :over,
               enter: :slide, hide_while: -> { Now_Playing.hidden? } do
             stack row: true do
-              divider vertical: true, color: ACCENT, thickness: ACCENT_WIDTH, align_self: :stretch
+              divider vertical: true, color: :primary, thickness: ACCENT_WIDTH, align_self: :stretch
               text -> { Now_Playing.text }, typo: :subtitle1
             end
           end

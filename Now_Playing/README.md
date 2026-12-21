@@ -24,7 +24,7 @@ To uninstall, delete `Patch\Now_Playing.rb`.
 
 ## Settings
 
-Timing, colors and font size are constants at the top of `Now_Playing.rb`. Open it in any text editor to change them. With the Mod Framework, only `HOLD_FRAMES` and `ACCENT_COLOR` count; the look picked in Options > Mods sets the rest.
+Timing, colors and font size are constants at the top of `Now_Playing.rb`. Open it in any text editor to change them. With the Mod Framework, only `HOLD_FRAMES` counts; the look picked in Options > Mods sets the rest, and the bar takes the theme's main color.
 
 ## Compatibility
 
