@@ -13,7 +13,7 @@ The [Mod Framework](https://mgqonline.org/mods/mod-framework) is optional. Witho
 
 ## With the Mod Framework
 
-With the [Mod Framework](https://mgqonline.org/mods/mod-framework), the name shows in a box in the look picked under **Interface Look** in Options > Mods, below other boxes in the top right corner, such as MGQ Online's, and slides out at the end. To move it, hold **Alt** while the name shows and drag it. **Default** under **Interface Positions** in Options > Mods puts it back in the top right corner. The place counts for every save.
+With the [Mod Framework](https://mgqonline.org/mods/mod-framework), the name shows in a box in the look picked in *Settings → Display → Theme*, below other boxes in the top right corner, such as MGQ Online's, and slides out at the end. To move it, hold **Alt** while the name shows and drag it. *Settings → Display → Interface Positions → Default* puts it back in the top right corner. The place counts for every save.
 
 ## Install
 
@@ -24,7 +24,7 @@ To uninstall, delete `Patch\Now_Playing.rb`.
 
 ## Settings
 
-Timing, colors and font size are constants at the top of `Now_Playing.rb`. Open it in any text editor to change them. With the Mod Framework, only `HOLD_FRAMES` counts; the look picked in Options > Mods sets the rest, and the bar takes the theme's main color.
+Timing, colors and font size are constants at the top of `Now_Playing.rb`. Open it in any text editor to change them. With the Mod Framework, only `HOLD_FRAMES` counts; the look picked in *Settings → Display → Theme* sets the rest, and the bar takes the theme's main color.
 
 ## Compatibility
 

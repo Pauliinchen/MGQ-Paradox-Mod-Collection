@@ -3,9 +3,9 @@
 Shows the name of the map in the top left corner for a few seconds after each map change, with a colored bar on its right. It replaces the game's own centered map name.
 
 - Slides in, stays for 3 seconds, then slides out.
-- Sits below other boxes in the top left corner, such as MGQ Online's Leader HUD.
+- Sits below other boxes in the top left corner, such as the Mod Framework's Leader HUD.
 - Maps without a name, and maps where the game turns the name display off, show nothing.
-- Wears the look picked in the Mod Framework's Interface Look.
+- Wears the look picked in *Settings → Display → Theme*.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Shows the name of the map in the top left corner for a few seconds after each ma
 
 ## Moving the name
 
-Hold **Alt** while the name shows and drag it to put it somewhere else. Pick **Default** under **Interface Positions** in Options > Mods to put it back in the top left corner. The place counts for every save.
+Hold **Alt** while the name shows and drag it to put it somewhere else. Pick *Settings → Display → Interface Positions → Default* to put it back in the top left corner. The place counts for every save.
 
 ## Install
 

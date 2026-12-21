@@ -14,7 +14,7 @@ Lets more monsters of the area join a random encounter or a boss fight while you
 
 ## Options
 
-With the [Mod Framework](https://mgqonline.org/mods/mod-framework) or the Mod Config Menu, **Invasion Chance** under **Invasions** in the mod options sets the chance after each turn, from **Off** to **100%**, **Invasions per Battle** below it how many invasions a battle gets at most, from **1** to **5**, and **In Boss Battles** whether story boss fights, including optional ones, get invasions too. They are **5%**, **2** and **On** by default and are kept in each save.
+**Invasion Chance** under **Invasions** in the mod options (*Settings → Mods* with the [Mod Framework](https://mgqonline.org/mods/mod-framework)) sets the chance after each turn, from **Off** to **100%**, **Invasions per Battle** below it how many invasions a battle gets at most, from **1** to **5**, and **In Boss Battles** whether story boss fights, including optional ones, get invasions too. They are **5%**, **2** and **On** by default and are kept in each save.
 
 ## Settings
 
@@ -22,7 +22,7 @@ With the [Mod Framework](https://mgqonline.org/mods/mod-framework) or the Mod Co
 
 ## Requirements
 
-The [Mod Framework](https://mgqonline.org/mods/mod-framework) is optional. With it, the options are in the game's options under **Mods**; without it, in the Mod Config Menu or at the end of the game's Config menu. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
+The [Mod Framework](https://mgqonline.org/mods/mod-framework) is optional. With it, the options are in *Settings → Mods*; without it, in the Mod Config Menu or at the end of the game's Config menu. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
 
 ## Install
 

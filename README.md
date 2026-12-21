@@ -16,11 +16,11 @@ To install one, download its `.rb` file and put it into the game's `Patch` folde
 
 ## Requirements
 
-Map Display and Battle Dialogue require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in the game's options under **Mods**, Party Sheet's keybind sits among the keybinds of every mod, Now Playing's box sits below other boxes in the top right corner, and Level Cap shows the points in a **Level Cap** window that the keybind **C** opens, also an icon on the **Bar** of the Mod Framework's UI Additions while its Bar row is on. It comes on its own, not with the Collection or MGQ Online: install it as its page says.
+Map Display and Battle Dialogue require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in *Settings → Mods* and the keybinds of Level Cap and Party Sheet in *Settings → Keybinds*, Now Playing's box sits below other boxes in the top right corner, and Level Cap shows the points in a **Level Cap** window that the keybind **C** opens, also a button on the Mod Framework's **Bar** while the Bar is on in *Settings → Mods → UI Additions*. The Mod Framework comes on its own, not with the Collection or MGQ Online: install it as its page says.
 
 ## More mods
 
-- [Mod Framework](https://mgqonline.org/mods/mod-framework): loads your mods and shows their options in the game's options under **Mods**. It brings the Equipment Window, which was part of this collection before.
+- [Mod Framework](https://mgqonline.org/mods/mod-framework): loads your mods and shows their options in *Settings → Mods*. It brings the Equipment Window, which was part of this collection before.
 - [Discord Rich Presence](https://github.com/Pauliinchen/MGQ-Paradox-Discord-Rich-Presence): shows what you're doing in the game on your Discord profile.
 - [Monster Girl Quest! Online](https://github.com/Pauliinchen/MGQ-Online): lets you play the game together with friends.
 
