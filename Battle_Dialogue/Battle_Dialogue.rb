@@ -2,6 +2,9 @@
 #  Battle_Dialogue.rb
 #
 #  Changelog:
+#      Paulinchen  2026-12-26: Kept the boxes at the right edge and the strips in the middle at every screen resolution
+#                            - Drew the bar flush with a box's outer edge and a strip's text in its middle at every resolution
+#                            - Made a strip as low as its line again
 #      Paulinchen  2026-11-18: Named the Mod Framework as its requirement in its code
 #                            - Forgot the lines of the last game when the title comes back, which F12 in a battle reaches without the battle's end
 #      Paulinchen  2026-11-11: Logged each failure once into the Mod Framework's log instead of passing over it
@@ -148,8 +151,8 @@ if defined?(Mod_Framework::UI.column)
 
     # The columns the boxes of each side and the strips stack in, the newest on top.
     UI.column :battle_left, at: [MARGIN, TOP], gap: MARGIN, align: :left
-    UI.column :battle_right, at: [Graphics.width - MARGIN, TOP], gap: MARGIN, align: :right
-    UI.column :battle_top, at: [Graphics.width / 2, STRIP_TOP], gap: STRIP_GAP, align: :center
+    UI.column :battle_right, at: [MARGIN, TOP], anchor: :top_right, gap: MARGIN
+    UI.column :battle_top, at: [0, STRIP_TOP], anchor: :top, gap: STRIP_GAP
 
     # A line a box or a strip shows: its id, its side (:left, :right or :top), who says it, their
     # face, the plain text, the frames its box starts fading out at and is gone at, and the handle
@@ -201,9 +204,9 @@ if defined?(Mod_Framework::UI.column)
         left ? [PADDING, tail, PADDING, PADDING] : [PADDING, PADDING, PADDING, tail]
       end
 
-      # Describes the bar at the box's outer edge, without the room a divider keeps at its sides.
+      # Describes the bar at the box's outer edge.
       def bar
-        divider vertical: true, color: side_color, thickness: ACCENT_WIDTH, align_self: :stretch, padding: 0
+        stack background: side_color, border: false, padding: 0, width: ACCENT_WIDTH, align_self: :stretch
       end
 
       # Describes the speaker's face, shrunk from the face file and drawn in its hue, when the line
@@ -226,9 +229,9 @@ if defined?(Mod_Framework::UI.column)
       def render
         hud column: :battle_top, id: line.id, layer: :over, motion_frames: [SLIDE_FRAMES, FADE_FRAMES],
             background: STRIP_BACKGROUND_COLOR, border: false, padding: STRIP_PADDING, padding_shrinks: true,
-            max_size: [Graphics.width / 2, nil], outline: TEXT_OUTLINE, mouse: :none, movable: false,
+            min_size: [0, 0], max_size: [Graphics.width / 2, nil], outline: TEXT_OUTLINE, mouse: :none, movable: false,
             :if => -> { Graphics.frame_count < line.fades_at } do
-          text line.text, typo: :body2, line_height: LINE_HEIGHT, color: TEXT_COLOR, fit: :squeeze
+          text line.text, typo: :body2, line_height: LINE_HEIGHT, color: TEXT_COLOR, align: :center, fit: :squeeze
         end
       end
     end
