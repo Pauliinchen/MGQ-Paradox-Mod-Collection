@@ -38,7 +38,7 @@ The image is taken by Microsoft Edge, or Google Chrome if Edge is missing, which
 
 ## Character image
 
-Press **P** while a character's status screen is open to write an image of that character alone, like `05_party_sheet_Alice.png` next to the other files. It holds everything the page shows of her, with no lists folded away:
+Press **P** while a character's status screen is open to write an image of that character alone, like `05_party_sheet_Alice.png` next to the other files. It shows what the page shows of her, with no lists folded away, but only the jobs and races of the highest rank she has mastered:
 
 - her picture with her stats below it, her job and race, and her trait
 - her equipment with each item's effects and gems written out
@@ -67,7 +67,7 @@ With the [Mod Framework](https://mgqonline.org/mods/mod-framework) the options a
 - **[Party Sheet] Output**: write the page and the image, only the page, or only the image.
 - **Write Party Sheet**: writes it right away, like the keybind.
 - **[Party Sheet] Upload**: **Off** (default), **Public** or **Link Only**, see [Sharing on mgqonline.org](#sharing-on-mgqonlineorg).
-- **Print**: the keybind that writes the sheet anywhere in the game, **P** by default. With the Mod Framework, it sits among the keybinds of every mod, as *Print* under *Party Sheet* in *Settings → Keybinds*: confirm it, press the new key and save as you leave the page; it refuses the game's own keys, a key another keybind already has is taken from that keybind once you save, and the key counts for every save. Until you bind a key there, the Keybind you picked in a save before moves there from the first save you load that has one: its key, or **None**, which turns the keybind off until you bind a key. In other menus, and while the Mod Framework runs without its DLL, the option **[Party Sheet] Keybind** picks among the letters the game leaves free (P, O, I, U, K, L, M, N, J, H, G), Tab, Insert, Home, End, or **None** to write it only with the button. While another mod takes typed text, such as a chat, the keybind does nothing.
+- **Print**: the keybind that writes the sheet anywhere in the game, **P** by default. With the Mod Framework, it sits among the keybinds of every mod, as *Print* under *Party Sheet* in *Settings → Keybinds*: confirm it, press the new key and save as you leave the page; it refuses the game's own keys, if another keybind has the key, the game asks before taking it, and the key counts for every save. Classic and WASD each keep their own key. Until you bind a key there, the Keybind you picked in a save before moves there from the first save you load that has one: its key, or **None**, which turns the keybind off until you bind a key. In other menus, and while the Mod Framework runs without its DLL, the option **[Party Sheet] Keybind** picks among the letters the game leaves free (P, O, I, U, K, L, M, N, J, H, G), Tab, Insert, Home, End, or **None** to write it only with the button. While another mod takes typed text, such as a chat, the keybind does nothing.
 - **[Party Sheet] Theme**: the colours of the page and the image.
   - **Dynamic** (default): white and gold if you chose Ilias, dark and purple if you chose Alice. Before you choose, it stays dark.
   - **Static**: always the same colours, the ones picked under **`-> Shown Theme`**: **Alice (Dark)** (default) or **Ilias (Light)**.
@@ -103,5 +103,6 @@ The mod replaces no game methods. It runs alongside these, leaving what they do 
 
 - `DataManager.save_game_without_rescue`, `DataManager.load_game_without_rescue` and `DataManager.setup_new_game`, to name the sheet after the save
 - `Scene_Base#update_basic`
+- `Scene_Title#start`, to forget the save the last game was in
 - `Scene_Config#start`
 - `Window_Config#refresh` and the Mod Config Menu's `Window_ModConfig#refresh`, to show Shown Theme only while Theme is Static

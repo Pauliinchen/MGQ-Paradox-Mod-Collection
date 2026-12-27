@@ -33,7 +33,7 @@ Timing, sizes, positions and colors are constants at the top of `Battle_Dialogue
 
 Tested on 3.06, with and without the English translation.
 
-Battle Dialogue draws its boxes through the Mod Framework, above the battle's windows. It wraps the following methods and calls the original from them:
+Battle Dialogue draws its boxes through the Mod Framework, above the battle's windows. It wraps the following methods and calls the original from them, except `wait_for_message` while a box shows the line:
 
 - `Scene_Battle#wait_for_message`
 - `Scene_Battle#process_skill_word`
@@ -41,6 +41,7 @@ Battle Dialogue draws its boxes through the Mod Framework, above the battle's wi
 - `Scene_Battle#update_basic`
 - `Scene_Battle#terminate`
 - `Game_Message#clear`
+- `Scene_Title#start`, to forget the lines of the last game
 
 Mods that replace these without calling the original may not work together with it.
 

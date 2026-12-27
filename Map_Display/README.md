@@ -13,7 +13,7 @@ Shows the name of the map in the top left corner for a few seconds after each ma
 
 ## Moving the name
 
-Hold **Alt** while the name shows and drag it to put it somewhere else. Pick *Settings → Display → Interface Positions → Default* to put it back in the top left corner. The place counts for every save.
+Hold the left **Alt** while the name shows and drag it to put it somewhere else. Hold the left **Alt** and double-click it to put it back in the top left corner. *Settings → Display → Interface Positions → Default* puts every box you moved back. The place counts for every save.
 
 ## Install
 

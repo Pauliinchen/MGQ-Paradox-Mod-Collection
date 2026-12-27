@@ -16,7 +16,7 @@ To install one, download its `.rb` file and put it into the game's `Patch` folde
 
 ## Requirements
 
-Map Display and Battle Dialogue require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in *Settings → Mods* and the keybinds of Level Cap and Party Sheet in *Settings → Keybinds*, Now Playing's box sits below other boxes in the top right corner, and Level Cap shows the points in a **Level Cap** window that the keybind **C** opens, also a button on the Mod Framework's **Bar** while the Bar is on in *Settings → Mods → UI Additions*. The Mod Framework comes on its own, not with the Collection or MGQ Online: install it as its page says.
+Map Display and Battle Dialogue require the [Mod Framework](https://mgqonline.org/mods/mod-framework). Invasions, Level Cap, Now Playing and Party Sheet run without it and use it when it is installed: the options of Invasions, Level Cap and Party Sheet are then in *Settings → Mods* and the keybinds of Level Cap and Party Sheet in *Settings → Keybinds*, Now Playing's box sits below other boxes in the top right corner, and Level Cap, with the Mod Framework 0.2.2 or newer, shows the points in a **Level Cap** window that the keybind **C** opens, also a button on the Mod Framework's **Bar** while the Bar is on in *Settings → Mods → UI Additions*. The Mod Framework comes on its own, not with the Collection or MGQ Online: install it as its page says.
 
 ## More mods
 

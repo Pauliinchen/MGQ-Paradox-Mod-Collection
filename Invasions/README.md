@@ -35,13 +35,14 @@ To uninstall, delete `Patch\Invasions.rb`.
 
 Made for 3.06, with and without the English translation.
 
-The mod replaces no game methods. It runs alongside these, leaving what they do unchanged, and hooks them once the first scene starts, so it also wraps the versions the newer translation's plugins define:
+The mod replaces no game methods. It runs alongside these, leaving what they do unchanged apart from fleeing, and hooks them once the first scene starts, so it also wraps the versions the newer translation's plugins define:
 
 - `Scene_Battle#turn_end`, to roll for an invasion after each turn
 - `Scene_Battle#start_party_command_selection`, to let the invaders join before the next command phase
 - `Scene_Battle#update_basic`, to move the warning on and notice monsters that joined the battle
 - `Scene_Battle#terminate`, to take the warning off the screen when the battle ends
-- `Scene_Battle#command_escape` and `BattleManager.process_forced_escape`, to keep the party from fleeing while invaders stand
+- `Scene_Battle#command_escape` and `BattleManager.process_forced_escape`, to keep the party from fleeing while invaders stand, when the original is not called
 - `Game_Troop#clear`, so every battle starts without invasions
+- `Scene_Title#start`, to take the warning of the last game off the screen
 
 Mods that replace these without calling the original may not work together with it.
